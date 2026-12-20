@@ -168,9 +168,9 @@ details .field{margin-top:12px}
         <div class="hint">Leave as is unless Google retires it.</div>
       </div>
       <div class="field">
-        <span class="lbl">Shortcut</span>
-        <div class="rowf"><button id="openX">Open x.com</button></div>
-        <div class="hint">Opens x.com. You stay logged in because Safari keeps that session itself.</div>
+        <span class="lbl">Captions</span>
+        <div class="rowf"><button id="openX">Edit captions…</button></div>
+        <div class="hint">Edit the saved caption text.</div>
       </div>
       <div class="field">
         <span class="lbl">Audio</span>
@@ -214,7 +214,7 @@ details .field{margin-top:12px}
   const LC = G.LC = {};
 
   // The one version constant (header badge, Settings line, update notice, service worker cache)
-  LC.APP = { version: 8, date: '18 Dec 2026', note: 'Full-screen layout, live box keeps newest words visible, Auto-scroll button' };
+  LC.APP = { version: 9, date: '20 Dec 2026', note: 'Captions shortcut in Advanced settings' };
   LC.LIVE_MODEL = 'gemini-3.5-live-translate-preview';   // same default as the PC app
   LC.REC_RATE = 16000;
   LC.CHUNK = 1600;                                       // 100 ms of 16 kHz audio per message, like the PC
@@ -1135,7 +1135,7 @@ details .field{margin-top:12px}
   $('apiKey').oninput = () => { cfg.key = $('apiKey').value.replace(/\s+/g, ''); saveCfg(); $('testResult').textContent = ''; };
   $('showKey').onclick = () => { const m = $('apiKey').classList.toggle('masked'); $('showKey').textContent = m ? 'Show' : 'Hide'; };
   $('model').oninput = () => { const v = $('model').value.trim(); cfg.model = v === LC.LIVE_MODEL ? '' : v; saveCfg(); };
-  $('openX').onclick = () => { location.href = 'https://x.com/home'; };
+  $('openX').onclick = () => { location.href = 'https://x.com'; };
   $('modelReset').onclick = () => { cfg.model = ''; saveCfg(); $('model').value = LC.LIVE_MODEL; };
   $('showKo').onchange = () => { cfg.showKo = $('showKo').checked; saveCfg(); applyKo(); };
   $('roomMode').onchange = () => { cfg.room = $('roomMode').checked; saveCfg(); if (running) showMsg('Room mode applies from the next Start.', true); };
